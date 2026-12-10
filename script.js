@@ -1,5 +1,4 @@
-const API_URL = "https://script.google.com/macros/s/https://script.google.com/macros/s/AKfycbwlYhkO2Im6rrwzc7Bc4xaKSZXYbHgB5lkyvG7fLSotFaK6WqnxLWdTPe-E5ycTX9NP9A/exec";
-
+const API_URL = "https://script.google.com/macros/s/AKfycbwlYhkO2Im6rrwzc7Bc4xaKSZXYbHgB5lkyvG7fLSotFaK6WqnxLWdTPe-E5ycTX9NP9A/exec";
 const DEFAULT_DATA = [
 {press:1,size:"185/65/14 NOVA",right:4,left:10},
 {press:2,size:"165/65/13 SUN",right:9,left:14},
