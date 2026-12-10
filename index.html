@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تابلوی پرس و قالب | نمایش آنلاین</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+<div class="hero-inner">
+<div><h1>تابلوی پرس و قالب</h1><p>نمایش آنلاین برای همه — ویرایش ادمین برای همه اعمال می‌شود</p></div>
+<div class="hero-actions">
+<button id="shareBtn" class="btn light">کپی لینک</button>
+<button id="adminBtn" class="btn ghost">ورود ادمین</button>
+</div>
+</div>
+</header>
+<main class="container">
+<section class="toolbar">
+<div class="search-box"><span>🔍</span><input id="searchInput" type="text" placeholder="جست‌وجو: مثلاً 205 یا MERCURY یا شماره پرس..."></div>
+<div class="filters"><select id="sizeFilter"><option value="">همه سایزها</option></select><button id="clearBtn" class="btn small">پاک کردن فیلتر</button></div>
+</section>
+<section id="adminPanel" class="admin-panel hidden">
+<div class="admin-head"><strong>پنل ادمین</strong><span>تغییر بده، بعد «ذخیره برای همه» را بزن</span></div>
+<div class="admin-grid">
+<button id="addRowBtn" class="btn primary small">+ افزودن پرس</button>
+<button id="saveBtn" class="btn primary small">💾 ذخیره برای همه</button>
+<button id="exportBtn" class="btn small">⬇️ خروجی اکسل</button>
+<button id="logoutBtn" class="btn small">خروج</button>
+</div>
+<p class="hint">بعد از هر تغییر حتماً «ذخیره برای همه» را بزن، وگرنه بقیه نمی‌بینند.</p>
+</section>
+<section class="stats"><div>تعداد نمایش: <b id="countLabel">۰</b></div><div id="sheetState">در حال اتصال...</div></section>
+<div class="table-wrap"><table>
+<thead><tr><th>شماره پرس</th><th>سایز و طرح</th><th>قالب راست</th><th>قالب چپ</th><th id="opTh" class="hidden">عملیات</th></tr></thead>
+<tbody id="tbody"></tbody>
+</table></div>
+<p class="foot">همه فقط مشاهده می‌کنند. ویرایش فقط با رمز ادمین.</p>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
