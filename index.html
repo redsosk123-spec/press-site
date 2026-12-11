@@ -2,42 +2,167 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>تابلوی پرس و قالب | نمایش آنلاین</title>
-<link rel="stylesheet" href="style.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f4f6fb;color:#1e293b}
+.hero{background:linear-gradient(135deg,#0f172a,#1d4ed8 60%,#06b6d4);color:#fff;padding:25px 16px}
+.hero-inner{max-width:1000px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+h1{margin:0;font-size:23px}.hero p{margin:7px 0 0;font-size:13px;opacity:.9}.hero-actions,.admin-grid,.filters{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:10px 14px;cursor:pointer;font-family:inherit;font-size:13px}
+.light{background:#fff;color:#1d4ed8;font-weight:bold}.ghost{background:#ffffff20;color:white;border:1px solid #ffffff70}
+.primary{background:#1d4ed8;color:#fff}.small{padding:8px 11px;background:#e2e8f0;color:#0f172a}.danger{background:#fee2e2;color:#b91c1c}
+.container{max-width:1000px;margin:-12px auto 35px;padding:0 13px}.toolbar,.table-wrap{background:white;border-radius:15px;padding:13px;box-shadow:0 7px 22px #0f172a12}
+.toolbar{display:flex;flex-direction:column;gap:10px}.search-box{display:flex;gap:8px;background:#f1f5f9;padding:10px;border-radius:10px}
+.search-box input{flex:1;border:0;background:transparent;outline:0;font:15px Tahoma}
+select{font-family:inherit;padding:9px;border:1px solid #cbd5e1;border-radius:9px;background:white;min-width:190px}
+.stats{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:13px 3px;color:#475569;font-size:13px}
+.table-wrap{padding:0;overflow:auto}table{width:100%;border-collapse:collapse;min-width:600px}
+th{background:#0f172a;color:#fff;padding:12px 8px;font-size:13px}td{padding:10px 8px;border-bottom:1px solid #eef2f7;text-align:center;font-size:13px}
+tr:nth-child(even){background:#f8fafc}.press-badge{display:inline-block;background:#1d4ed8;color:white;padding:5px 10px;border-radius:20px;font-weight:bold}
+.size-cell{font-weight:bold;direction:ltr}td input{width:100%;max-width:170px;padding:7px;border:1px solid #93c5fd;border-radius:7px;text-align:center;font:13px Tahoma;background:#fffbeb}
+.admin-panel{background:#fffbeb;border:1px dashed #f59e0b;border-radius:14px;padding:13px;margin:13px 0}.hidden{display:none!important}
+.admin-head{display:flex;justify-content:space-between;margin-bottom:10px}.sheet-box{margin-top:12px;background:white;border-radius:10px;padding:10px}
+.sheet-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.sheet-row input{flex:1;min-width:220px;padding:9px;border:1px solid #cbd5e1;border-radius:9px;direction:ltr}
+.hint{font-size:12px;color:#64748b;line-height:1.8}.foot{text-align:center;color:#94a3b8;font-size:12px;margin:15px 0}
+#status{font-size:12px;color:#475569}.error{color:#b91c1c!important}.ok{color:#047857!important}
+</style>
 </head>
 <body>
-<header class="hero">
-<div class="hero-inner">
-<div><h1>تابلوی پرس و قالب</h1><p>نمایش آنلاین برای همه — ویرایش ادمین برای همه اعمال می‌شود</p></div>
-<div class="hero-actions">
-<button id="shareBtn" class="btn light">کپی لینک</button>
-<button id="adminBtn" class="btn ghost">ورود ادمین</button>
-</div>
-</div>
-</header>
+<header class="hero"><div class="hero-inner">
+<div><h1>تابلوی پرس و قالب</h1><p>نمایش آنلاین، جست‌وجو و مدیریت اطلاعات — ۴۲ پرس</p></div>
+<div class="hero-actions"><button id="shareBtn" class="btn light">کپی لینک</button><button id="adminBtn" class="btn ghost">ورود ادمین</button></div>
+</div></header>
 <main class="container">
 <section class="toolbar">
-<div class="search-box"><span>🔍</span><input id="searchInput" type="text" placeholder="جست‌وجو: مثلاً 205 یا MERCURY یا شماره پرس..."></div>
-<div class="filters"><select id="sizeFilter"><option value="">همه سایزها</option></select><button id="clearBtn" class="btn small">پاک کردن فیلتر</button></div>
+<div class="search-box"><span>🔍</span><input id="searchInput" placeholder="جست‌وجو: 205 یا MERCURY یا شماره پرس..."></div>
+<div class="filters"><select id="sizeFilter"><option value="">همه سایزها</option></select><button id="clearBtn" class="btn small">پاک کردن فیلتر</button><button id="refreshBtn" class="btn small">به‌روزرسانی</button></div>
 </section>
 <section id="adminPanel" class="admin-panel hidden">
-<div class="admin-head"><strong>پنل ادمین</strong><span>تغییر بده، بعد «ذخیره برای همه» را بزن</span></div>
+<div class="admin-head"><strong>پنل ادمین</strong><span>حالت مدیریت فعال</span></div>
 <div class="admin-grid">
 <button id="addRowBtn" class="btn primary small">+ افزودن پرس</button>
 <button id="saveBtn" class="btn primary small">💾 ذخیره برای همه</button>
-<button id="exportBtn" class="btn small">⬇️ خروجی اکسل</button>
+<button id="exportBtn" class="btn small">⬇️ خروجی CSV</button>
+<button id="resetBtn" class="btn danger small">بازنشانی داده اولیه</button>
 <button id="logoutBtn" class="btn small">خروج</button>
 </div>
-<p class="hint">بعد از هر تغییر حتماً «ذخیره برای همه» را بزن، وگرنه بقیه نمی‌بینند.</p>
+<p class="hint">پس از ویرایش هر خانه، دکمه «ذخیره برای همه» را بزنید. تغییرات در پایگاه داده مرکزی ثبت می‌شود.</p>
 </section>
-<section class="stats"><div>تعداد نمایش: <b id="countLabel">۰</b></div><div id="sheetState">در حال اتصال...</div></section>
-<div class="table-wrap"><table>
-<thead><tr><th>شماره پرس</th><th>سایز و طرح</th><th>قالب راست</th><th>قالب چپ</th><th id="opTh" class="hidden">عملیات</th></tr></thead>
-<tbody id="tbody"></tbody>
-</table></div>
-<p class="foot">همه فقط مشاهده می‌کنند. ویرایش فقط با رمز ادمین.</p>
+<section class="stats"><div>تعداد نمایش: <b id="countLabel">۴۲</b></div><div id="sourceState">در حال اتصال به پایگاه داده...</div></section>
+<div class="table-wrap"><table><thead><tr><th>شماره پرس</th><th>سایز و طرح</th><th>قالب راست</th><th>قالب چپ</th><th id="opTh" class="hidden">عملیات</th></tr></thead><tbody id="tbody"></tbody></table></div>
+<p class="foot">مشاهده برای همه آزاد است؛ ویرایش فقط برای ادمین مجاز است.</p>
 </main>
-<script src="script.js"></script>
-</body>
-</html>
+<iframe name="saveFrame" id="saveFrame" class="hidden"></iframe>
+<form id="saveForm" method="post" target="saveFrame" class="hidden">
+<input name="action" value="save"><input name="password" id="postPassword"><input name="data" id="postData">
+</form>
+<script>
+"use strict";
+/*
+  آدرس Web App گوگل را پس از Deploy در API_URL قرار دهید.
+  مثال: https://script.google.com/macros/s/...../exec
+*/
+const API_URL = "https://script.google.com/macros/s/AKfycbzLIXLwZo2TLwFPUU3jdegMLRnUYwtEaJVHdIvEDqfxsrA4nElZOBSdGI2yXj9sEyPY/exec";
+const DEFAULT_DATA = [
+{press:1,size:"185/65/14 NOVA",right:4,left:10},{press:2,size:"165/65/13 SUN",right:9,left:14},
+{press:3,size:"185/65/14 NOVA",right:3,left:9},{press:4,size:"165/65/13 VENUS",right:15,left:20},
+{press:5,size:"165/65/13 VENUS",right:24,left:20},{press:6,size:"185/65/14 MERCURY",right:9,left:11},
+{press:7,size:"185/60/14 PLANET",right:4,left:3},{press:8,size:"175/70/13 VENUS",right:15,left:19},
+{press:9,size:"175/60/13 URANUS",right:10,left:9},{press:10,size:"185/60/14 PLANET",right:2,left:1},
+{press:11,size:"175/60/13 SUN",right:2,left:4},{press:12,size:"185/65/14 MERCURY",right:14,left:12},
+{press:13,size:"185/65/14 NOVA",right:5,left:7},{press:14,size:"175/60/13 MARS",right:6,left:7},
+{press:15,size:"205/60/14 MERCURY",right:18,left:17},{press:16,size:"205/60/14 MERCURY",right:21,left:22},
+{press:17,size:"185/65/14 NOVA",right:6,left:2},{press:18,size:"195/14 SOLAR",right:4,left:1},
+{press:19,size:"185/65/14",right:7,left:5},{press:20,size:"185/60/14 PLANET",right:6,left:5},
+{press:21,size:"205/55/16 SKY",right:4,left:2},{press:22,size:"205/60/15 MERCURY",right:1,left:2},
+{press:23,size:"205/60/15 MERCURY",right:14,left:18},{press:24,size:"205/60/15 MERCURY",right:21,left:17},
+{press:25,size:"205/55/16 SKY",right:3,left:6},{press:26,size:"185/65/15 NOVA",right:8,left:6},
+{press:27,size:"195/65/15 URANUS",right:9,left:3},{press:28,size:"185/65/15 MERCURY",right:3,left:7},
+{press:29,size:"195/65/15 URANUS",right:6,left:8},{press:30,size:"185/65/15 MERCURY",right:4,left:2},
+{press:31,size:"185/65/15 MERCURY",right:1,left:8},{press:32,size:"185/65/15 MERCURY",right:5,left:6},
+{press:33,size:"205/60/15 MERCURY",right:7,left:8},{press:34,size:"205/60/15 MERCURY",right:15,left:13},
+{press:35,size:"205/60/15 MERCURY",right:6,left:19},{press:36,size:"185/65/15 URANUS",right:17,left:10},
+{press:37,size:"185/65/15 URANUS",right:14,left:20},{press:38,size:"185/65/15 URANUS",right:9,left:19},
+{press:39,size:"185/65/15 URANUS",right:18,left:16},{press:40,size:"195/65/15",right:1,left:4},
+{press:41,size:"700/16 PLUTO",right:1,left:5},{press:42,size:"205/60/14 MERCURY",right:6,left:20}
+];
+let data = DEFAULT_DATA.map(x=>({...x}));
+let isAdmin=false, adminPassword="", sizeOptionsBuilt=false;
+const $=id=>document.getElementById(id);
+const tbody=$("tbody"), searchInput=$("searchInput"), sizeFilter=$("sizeFilter");
+function faNum(n){return String(n).replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);}
+function norm(s){return String(s??"").toLowerCase().replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/ي/g,"ی").replace(/ك/g,"ک").trim();}
+function status(msg,cls=""){ $("sourceState").textContent=msg; $("sourceState").className=cls; }
+function rebuildSizes(){
+ sizeOptionsBuilt=true; const selected=sizeFilter.value;
+ sizeFilter.innerHTML='<option value="">همه سایزها</option>';
+ [...new Set(data.map(x=>x.size))].sort().forEach(s=>{const o=document.createElement("option");o.value=s;o.textContent=s;sizeFilter.appendChild(o);});
+ if([...sizeFilter.options].some(o=>o.value===selected)) sizeFilter.value=selected;
+}
+function render(){
+ if(!sizeOptionsBuilt) rebuildSizes();
+ const q=norm(searchInput.value), sf=sizeFilter.value;
+ const rows=data.filter(r=>(!sf||r.size===sf)&&(!q||norm([r.press,r.size,r.right,r.left].join(" ")).includes(q))).sort((a,b)=>a.press-b.press);
+ $("countLabel").textContent=faNum(rows.length); $("opTh").classList.toggle("hidden",!isAdmin); tbody.innerHTML="";
+ rows.forEach(r=>{
+  const tr=document.createElement("tr");
+  if(!isAdmin){
+   tr.innerHTML=`<td><span class="press-badge">${faNum(r.press)}</span></td><td class="size-cell"></td><td>${faNum(r.right)}</td><td>${faNum(r.left)}</td>`;
+   tr.children[1].textContent=r.size;
+  }else{
+   tr.innerHTML=`<td><input data-k="press" data-p="${r.press}" type="number" value="${r.press}"></td><td><input data-k="size" data-p="${r.press}" value=""></td><td><input data-k="right" data-p="${r.press}" type="number" value="${r.right}"></td><td><input data-k="left" data-p="${r.press}" type="number" value="${r.left}"></td><td><button class="btn danger small" data-delete="${r.press}">حذف</button></td>`;
+   tr.querySelector('[data-k="size"]').value=r.size;
+  }
+  tbody.appendChild(tr);
+ });
+ if(isAdmin) tbody.querySelectorAll("input").forEach(inp=>inp.addEventListener("change",()=>{
+  const oldPress=Number(inp.dataset.p), key=inp.dataset.k, row=data.find(x=>x.press===oldPress); if(!row)return;
+  if(key==="press"){const n=Number(inp.value);if(!n||data.some(x=>x!==row&&x.press===n)){alert("شماره پرس باید یکتا و معتبر باشد.");inp.value=row.press;return;}row.press=n;}
+  else if(key==="size") row.size=inp.value.trim();
+  else row[key]=Math.max(0,Number(inp.value)||0);
+  inp.dataset.p=String(row.press);
+  sizeOptionsBuilt=false;
+ }));
+}
+tbody.addEventListener("click",e=>{const b=e.target.closest("[data-delete]");if(!b)return;const p=Number(b.dataset.delete);if(confirm("پرس "+p+" حذف شود؟")){data=data.filter(x=>x.press!==p);sizeOptionsBuilt=false;render();}});
+function jsonp(url){
+ return new Promise((resolve,reject)=>{
+  const cb="novaCb"+Date.now()+Math.floor(Math.random()*10000), script=document.createElement("script"), timer=setTimeout(()=>{cleanup();reject(new Error("timeout"));},15000);
+  function cleanup(){clearTimeout(timer);delete window[cb];script.remove();}
+  window[cb]=v=>{cleanup();resolve(v);};script.onerror=()=>{cleanup();reject(new Error("network"));};
+  script.src=url+(url.includes("?")?"&":"?")+"action=get&callback="+cb+"&_="+Date.now();document.head.appendChild(script);
+ });
+}
+async function loadOnline(showMsg=true){
+ if(!API_URL.startsWith("https://script.google.com/")){status("نیازمند تنظیم اتصال Google Sheets","error");return;}
+ try{if(showMsg)status("در حال دریافت اطلاعات...");const result=await jsonp(API_URL);
+  if(!result||result.ok!==true||!Array.isArray(result.data))throw new Error("bad response");
+  data=result.data;sizeOptionsBuilt=false;render();status("متصل به پایگاه داده مرکزی | آخرین دریافت: "+new Date().toLocaleTimeString("fa-IR"),"ok");
+ }catch(e){status("اتصال برقرار نشد؛ آدرس یا انتشار Apps Script را بررسی کنید.","error");}
+}
+$("adminBtn").onclick=()=>{
+ if(isAdmin)return;const p=prompt("رمز ادمین را وارد کنید:");if(p===null)return;
+ adminPassword=p;isAdmin=true;$("adminPanel").classList.remove("hidden");$("adminBtn").textContent="حالت ادمین فعال";render();
+};
+$("logoutBtn").onclick=()=>{isAdmin=false;adminPassword="";$("adminPanel").classList.add("hidden");$("adminBtn").textContent="ورود ادمین";render();};
+$("saveBtn").onclick=()=>{
+ if(!isAdmin)return;
+ if(!API_URL.startsWith("https://script.google.com/")){alert("ابتدا آدرس Web App را در API_URL قرار دهید.");return;}
+ if(!data.length){alert("جدول خالی است.");return;}
+ const seen=new Set();for(const r of data){if(!Number.isInteger(Number(r.press))||Number(r.press)<1||seen.has(Number(r.press))||!String(r.size).trim()){alert("شماره پرس تکراری/نامعتبر یا سایز خالی است.");return;}seen.add(Number(r.press));}
+ $("postPassword").value=adminPassword;$("postData").value=JSON.stringify(data);
+ $("saveForm").action=API_URL;$("saveForm").submit();status("درخواست ذخیره ارسال شد؛ در حال بررسی نتیجه...");$("saveBtn").disabled=true;
+ setTimeout(async()=>{$("saveBtn").disabled=false;await loadOnline(false);},2500);
+};
+$("addRowBtn").onclick=()=>{const max=data.reduce((m,x)=>Math.max(m,Number(x.press)||0),0);data.push({press:max+1,size:"185/65/15 MERCURY",right:0,left:0});sizeOptionsBuilt=false;render();};
+$("resetBtn").onclick=()=>{if(confirm("اطلاعات فعلی با داده‌های اولیه جایگزین شود؟")){data=DEFAULT_DATA.map(x=>({...x}));sizeOptionsBuilt=false;render();}};
+$("exportBtn").onclick=()=>{const csv="press,size,right,left\n"+data.map(r=>[r.press,'"'+String(r.size).replace(/"/g,'""')+'"',r.right,r.left].join(",")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));a.download="press-mold.csv";a.click();URL.revokeObjectURL(a.href);};
+$("shareBtn").onclick=async()=>{try{await navigator.clipboard.writeText(location.href);alert("لینک کپی شد");}catch(e){prompt("لینک سایت:",location.href);}};
+$("clearBtn").onclick=()=>{searchInput.value="";sizeFilter.value="";render();};
+$("refreshBtn").onclick=()=>loadOnline();
+searchInput.addEventListener("input",render);sizeFilter.addEventListener("change",render);
+render();loadOnline();
+setInterval(()=>{if(!isAdmin)loadOnline(false);},60000);
+</script>
+</body></html>
