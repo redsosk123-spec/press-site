@@ -144,12 +144,12 @@ const TIRE_IDENTIFIERS = {
 
 /* فایل‌های اسپک؛ کلیدها باید با سایز و طرح ثبت‌شده در جدول مطابقت داشته باشند. */
 const SPEC_FILES = {
-  "165/65/13 venus": {title:"165/65/13 VENUS", file:"specs/165-65R13-VENUS.pdf"},
-  "185/65/14 mercury": {title:"185/65/14 MERCURY", file:"specs/185-65R14-MERCURY.pdf"},
-  "205/55/16 sky": {title:"205/55/16 SKY", file:"specs/205-55R16-SKY.pdf"}
+  "165/65/13 venus": {title:"165/65/13 VENUS", file:"specs/16565R13%20VENUS.pdf"},
+  "185/65/14 mercury": {title:"185/65/14 MERCURY", file:"specs/18565R14%20MERCURY.pdf"},
+  "205/55/16 sky": {title:"205/55/16 SKY", file:"specs/2055516%20SKY.pdf"}
 };
 function getSpec(size){
-  const key=norm(size).replace(/\\s+/g," ").trim();
+  const key=norm(size).replace(/\s+/g," ").trim();
   return SPEC_FILES[key] || null;
 }
 function openSpec(size){
