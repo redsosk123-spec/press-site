@@ -31,6 +31,16 @@ td input{width:100%;max-width:170px;padding:7px;border:1px solid #93c5fd;border-
 .sheet-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.sheet-row input{flex:1;min-width:220px;padding:9px;border:1px solid #cbd5e1;border-radius:9px;direction:ltr}
 .hint{font-size:12px;color:#64748b;line-height:1.8}.foot{text-align:center;color:#94a3b8;font-size:12px;margin:15px 0}
 #status{font-size:12px;color:#475569}.error{color:#b91c1c!important}.ok{color:#047857!important}
+
+.size-name.has-spec{cursor:pointer;color:#1d4ed8;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px}
+.size-name.has-spec:hover{color:#0f172a}
+.spec-viewer{display:none;position:fixed;inset:0;background:#0f172aeF;z-index:9999;padding:12px}
+.spec-viewer.open{display:flex;flex-direction:column}
+.spec-viewer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#fff;padding:3px 2px 12px}
+.spec-viewer-head strong{font-size:14px}
+.spec-close{background:#b91c1c;color:#fff}
+.spec-frame{width:100%;height:100%;border:0;border-radius:10px;background:#fff}
+
 </style>
 </head>
 <body>
@@ -59,6 +69,15 @@ td input{width:100%;max-width:170px;padding:7px;border:1px solid #93c5fd;border-
 <p class="foot">مشاهده برای همه آزاد است؛ ویرایش فقط برای ادمین مجاز است.</p>
 </main>
 <iframe name="saveFrame" id="saveFrame" class="hidden"></iframe>
+
+<div id="specViewer" class="spec-viewer" aria-hidden="true">
+  <div class="spec-viewer-head">
+    <strong id="specViewerTitle">برگه اسپک</strong>
+    <button type="button" class="btn spec-close" id="specCloseBtn">بستن</button>
+  </div>
+  <iframe id="specFrame" class="spec-frame" title="برگه اسپک تایر"></iframe>
+</div>
+
 <form id="saveForm" method="post" target="saveFrame" class="hidden">
 <input name="action" value="save"><input name="password" id="postPassword"><input name="data" id="postData">
 </form>
@@ -122,6 +141,31 @@ const TIRE_IDENTIFIERS = {
   "700/16 pluto": ["#fbbf24", "#ffffff"]
 };
 
+
+/* فایل‌های اسپک؛ کلیدها باید با سایز و طرح ثبت‌شده در جدول مطابقت داشته باشند. */
+const SPEC_FILES = {
+  "165/65/13 venus": {title:"165/65/13 VENUS", file:"specs/165-65R13-VENUS.pdf"},
+  "185/65/14 mercury": {title:"185/65/14 MERCURY", file:"specs/185-65R14-MERCURY.pdf"},
+  "205/55/16 sky": {title:"205/55/16 SKY", file:"specs/205-55R16-SKY.pdf"}
+};
+function getSpec(size){
+  const key=norm(size).replace(/\\s+/g," ").trim();
+  return SPEC_FILES[key] || null;
+}
+function openSpec(size){
+  const spec=getSpec(size);
+  if(!spec)return;
+  $("specViewerTitle").textContent="اسپک "+spec.title;
+  $("specFrame").src=spec.file+"#toolbar=1&navpanes=1&view=FitH";
+  $("specViewer").classList.add("open");
+  $("specViewer").setAttribute("aria-hidden","false");
+}
+function closeSpec(){
+  $("specViewer").classList.remove("open");
+  $("specViewer").setAttribute("aria-hidden","true");
+  $("specFrame").src="";
+}
+
 function getTireIdentifier(size) {
   const key = norm(size).replace(/\\s+/g, " ").trim();
   return TIRE_IDENTIFIERS[key] || [];
@@ -156,9 +200,11 @@ function tireIcon(size) {
 
 function sizeDisplay(size) {
   const count = getTireIdentifier(size).length;
+  const hasSpec = !!getSpec(size);
   return `<div class="size-display">${tireIcon(size)}
-    <div><div class="size-name"></div>
+    <div><div class="size-name ${hasSpec ? "has-spec" : ""}" ${hasSpec ? 'data-spec="1" role="button" tabindex="0" title="برای مشاهده اسپک کلیک کنید"' : ""}></div>
     ${count ? `<div class="tire-id-note">${faNum(count)} خط شناسه</div>` : ""}
+    ${hasSpec ? '<div class="tire-id-note">برای مشاهده اسپک کلیک کنید</div>' : ""}
     </div></div>`;
 }
 function status(msg,cls=""){ $("sourceState").textContent=msg; $("sourceState").className=cls; }
@@ -194,6 +240,26 @@ function render(){
  }));
 }
 tbody.addEventListener("click",e=>{const b=e.target.closest("[data-delete]");if(!b)return;const p=Number(b.dataset.delete);if(confirm("پرس "+p+" حذف شود؟")){data=data.filter(x=>x.press!==p);sizeOptionsBuilt=false;render();}});
+
+tbody.addEventListener("click",e=>{
+  const name=e.target.closest(".size-name[data-spec]");
+  if(!name || isAdmin)return;
+  const row=name.closest("tr");
+  const size=row && row.querySelector(".size-name") ? row.querySelector(".size-name").textContent : "";
+  openSpec(size);
+});
+tbody.addEventListener("keydown",e=>{
+  if((e.key==="Enter" || e.key===" ") && e.target.matches(".size-name[data-spec]") && !isAdmin){
+    e.preventDefault();
+    const row=e.target.closest("tr");
+    const size=row && row.querySelector(".size-name") ? row.querySelector(".size-name").textContent : "";
+    openSpec(size);
+  }
+});
+$("specCloseBtn").onclick=closeSpec;
+$("specViewer").addEventListener("click",e=>{if(e.target.id==="specViewer")closeSpec();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSpec();});
+
 function jsonp(url){
  return new Promise((resolve,reject)=>{
   const cb="novaCb"+Date.now()+Math.floor(Math.random()*10000), script=document.createElement("script"), timer=setTimeout(()=>{cleanup();reject(new Error("timeout"));},15000);
