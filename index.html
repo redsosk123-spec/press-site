@@ -91,10 +91,10 @@ const API_URL = "https://script.google.com/macros/s/AKfycbzLIXLwZo2TLwFPUU3jdegM
 const DEFAULT_DATA = [
 {press:1,size:"185/65/14 NOVA",right:4,left:10},{press:2,size:"165/65/13 SUN",right:9,left:14},
 {press:3,size:"185/65/14 NOVA",right:3,left:9},{press:4,size:"165/65/13 VENUS",right:15,left:20},
-{press:5,size:"165/65/13 VENUS",right:24,left:20},{press:6,size:"185/65/14 MERCURY",right:9,left:11},
+{press:5,size:"165/65/13 VENUS",right:24,left:20},{press:6,size:"",right:9,left:11},
 {press:7,size:"185/60/14 PLANET",right:4,left:3},{press:8,size:"175/70/13 VENUS",right:15,left:19},
 {press:9,size:"175/60/13 URANUS",right:10,left:9},{press:10,size:"185/60/14 PLANET",right:2,left:1},
-{press:11,size:"175/60/13 SUN",right:2,left:4},{press:12,size:"185/65/14 MERCURY",right:14,left:12},
+{press:11,size:"175/60/13 SUN",right:2,left:4},{press:12,size:"",right:14,left:12},
 {press:13,size:"185/65/14 NOVA",right:5,left:7},{press:14,size:"175/60/13 MARS",right:6,left:7},
 {press:15,size:"205/60/14 MERCURY",right:18,left:17},{press:16,size:"205/60/14 MERCURY",right:21,left:22},
 {press:17,size:"185/65/14 NOVA",right:6,left:2},{press:18,size:"195/14 SOLAR",right:4,left:1},
@@ -123,7 +123,7 @@ const TIRE_IDENTIFIERS = {
   "185/65/14 nova": ["#2563eb", "#2563eb", "#ffffff"],
   "165/65/13 sun": ["#fbbf24"],
   "165/65/13 venus": ["#16a34a"],
-  "185/65/14 mercury": ["#fbbf24", "#fbbf24", "#ffffff"],
+  "": ["#fbbf24", "#fbbf24", "#ffffff"],
   "185/60/14 planet": ["#dc2626", "#ffffff"],
   "175/70/13 venus": ["#dc2626", "#dc2626"],
   "175/60/13 uranus": ["#dc2626", "#2563eb"],
@@ -145,7 +145,10 @@ const TIRE_IDENTIFIERS = {
 /* فایل‌های اسپک؛ کلیدها باید با سایز و طرح ثبت‌شده در جدول مطابقت داشته باشند. */
 const SPEC_FILES = {
   "165/65/13 venus": {title:"165/65/13 VENUS", file:"specs/16565R13%20VENUS.pdf"},
-  "185/65/14 mercury": {title:"185/65/14 MERCURY", file:"specs/18565R14 MERCURY.pdf"},
+  "185/65/14 mercury": {
+  title:"185/65/14 MERCURY",
+  file:"specs/18565R14%20%20MERCURY.pdf"
+},
   "205/55/16 sky": {title:"205/55/16 SKY", file:"specs/2055516%20SKY.pdf"}
 };
 function getSpec(size){
