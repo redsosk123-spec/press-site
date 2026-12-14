@@ -20,7 +20,12 @@ select{font-family:inherit;padding:9px;border:1px solid #cbd5e1;border-radius:9p
 .table-wrap{padding:0;overflow:auto}table{width:100%;border-collapse:collapse;min-width:600px}
 th{background:#0f172a;color:#fff;padding:12px 8px;font-size:13px}td{padding:10px 8px;border-bottom:1px solid #eef2f7;text-align:center;font-size:13px}
 tr:nth-child(even){background:#f8fafc}.press-badge{display:inline-block;background:#1d4ed8;color:white;padding:5px 10px;border-radius:20px;font-weight:bold}
-.size-cell{font-weight:bold;direction:ltr}td input{width:100%;max-width:170px;padding:7px;border:1px solid #93c5fd;border-radius:7px;text-align:center;font:13px Tahoma;background:#fffbeb}
+.size-cell{font-weight:bold;direction:ltr}
+.size-display{display:grid;grid-template-columns:42px minmax(112px,1fr);align-items:center;justify-content:start;gap:8px;width:100%;max-width:205px;margin:0 auto;text-align:right}
+.tire-id-icon{width:38px;height:48px;flex:0 0 38px;display:block}
+.size-name{direction:ltr;unicode-bidi:isolate;white-space:nowrap;text-align:left;min-width:112px}
+.tire-id-note{font-size:10px;color:#64748b;font-weight:normal;direction:rtl;margin-top:3px}
+td input{width:100%;max-width:170px;padding:7px;border:1px solid #93c5fd;border-radius:7px;text-align:center;font:13px Tahoma;background:#fffbeb}
 .admin-panel{background:#fffbeb;border:1px dashed #f59e0b;border-radius:14px;padding:13px;margin:13px 0}.hidden{display:none!important}
 .admin-head{display:flex;justify-content:space-between;margin-bottom:10px}.sheet-box{margin-top:12px;background:white;border-radius:10px;padding:10px}
 .sheet-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.sheet-row input{flex:1;min-width:220px;padding:9px;border:1px solid #cbd5e1;border-radius:9px;direction:ltr}
@@ -93,6 +98,69 @@ const $=id=>document.getElementById(id);
 const tbody=$("tbody"), searchInput=$("searchInput"), sizeFilter=$("sizeFilter");
 function faNum(n){return String(n).replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);}
 function norm(s){return String(s??"").toLowerCase().replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/ي/g,"ی").replace(/ك/g,"ک").trim();}
+
+/* شناسه‌های ثابت آج لاستیک؛ برای هر سایز رنگ و تعداد خطوط در همین بخش تعریف می‌شود. */
+const TIRE_IDENTIFIERS = {
+  "185/65/14 nova": ["#2563eb", "#2563eb", "#ffffff"],
+  "165/65/13 sun": ["#fbbf24"],
+  "165/65/13 venus": ["#16a34a"],
+  "185/65/14 mercury": ["#fbbf24", "#fbbf24", "#ffffff"],
+  "185/60/14 planet": ["#dc2626", "#ffffff"],
+  "175/70/13 venus": ["#dc2626", "#dc2626"],
+  "175/60/13 uranus": ["#dc2626", "#2563eb"],
+  "175/60/13 sun": ["#2563eb", "#dc2626", "#ffffff"],
+  "175/60/13 mars": ["#2563eb", "#dc2626"],
+  "205/60/14 mercury": ["#16a34a", "#dc2626"],
+  "195/14 solar": ["#ffffff"],
+  "185/65/14": ["#2563eb", "#fbbf24"],
+  "205/55/16 sky": ["#ffffff"],
+  "205/60/15 mercury": ["#16a34a", "#16a34a"],
+  "195/65/15 uranus": ["#dc2626", "#fbbf24"],
+  "185/65/15 mercury": ["#fbbf24", "#fbbf24", "#ffffff"],
+  "185/65/15 nova": ["#16a34a", "#16a34a", "#ffffff"],
+  "185/65/15 uranus": ["#fbbf24"],
+  "700/16 pluto": ["#fbbf24", "#ffffff"]
+};
+
+function getTireIdentifier(size) {
+  const key = norm(size).replace(/\\s+/g, " ").trim();
+  return TIRE_IDENTIFIERS[key] || [];
+}
+
+function tireIcon(size) {
+  const stripes = getTireIdentifier(size);
+  const stripeX = stripes.length === 1 ? [18.5] :
+                  stripes.length === 2 ? [15.5, 21.5] :
+                  stripes.length === 3 ? [13.5, 18.5, 23.5] : [];
+  const stripeSvg = stripes.map((color, i) => {
+    const isWhite = color.toLowerCase() === "#ffffff";
+    const isYellow = color.toLowerCase() === "#fbbf24";
+    const outline = isWhite ? "#111827" : isYellow ? "#78350f" : "#ffffff";
+    const outlineWidth = isWhite ? ".9" : isYellow ? ".7" : ".25";
+    return `<rect x="${stripeX[i]}" y="14" width="2.2" height="20" rx="1.1" fill="${color}" stroke="${outline}" stroke-width="${outlineWidth}"/>`;
+  }).join("");
+  return `<svg class="tire-id-icon" viewBox="0 0 38 48" role="img"
+    aria-label="${stripes.length ? stripes.length + " خط شناسه آج" : "لاستیک بدون شناسه تعریف‌شده"}"
+    xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="tireShade" x1="0" x2="1">
+      <stop offset="0" stop-color="#111827"/><stop offset=".48" stop-color="#374151"/>
+      <stop offset="1" stop-color="#111827"/>
+    </linearGradient></defs>
+    <path d="M10 2 Q3 5 3 13 L3 35 Q3 43 10 46 L28 46 Q35 43 35 35 L35 13 Q35 5 28 2 Z" fill="url(#tireShade)" stroke="#0f172a" stroke-width="1.2"/>
+    <path d="M12 5 L26 5 L29 11 L29 37 L26 43 L12 43 L9 37 L9 11 Z" fill="#1f2937" stroke="#64748b" stroke-width=".8"/>
+    <path d="M13 7 V41 M17 6 V42 M21 6 V42 M25 7 V41" stroke="#6b7280" stroke-width="1.1" stroke-dasharray="2 2" opacity=".8"/>
+    <path d="M7 14 H31 M7 34 H31" stroke="#9ca3af" stroke-width=".8" opacity=".5"/>
+    ${stripeSvg}
+  </svg>`;
+}
+
+function sizeDisplay(size) {
+  const count = getTireIdentifier(size).length;
+  return `<div class="size-display">${tireIcon(size)}
+    <div><div class="size-name"></div>
+    ${count ? `<div class="tire-id-note">${faNum(count)} خط شناسه</div>` : ""}
+    </div></div>`;
+}
 function status(msg,cls=""){ $("sourceState").textContent=msg; $("sourceState").className=cls; }
 function rebuildSizes(){
  sizeOptionsBuilt=true; const selected=sizeFilter.value;
@@ -108,8 +176,8 @@ function render(){
  rows.forEach(r=>{
   const tr=document.createElement("tr");
   if(!isAdmin){
-   tr.innerHTML=`<td><span class="press-badge">${faNum(r.press)}</span></td><td class="size-cell"></td><td>${faNum(r.right)}</td><td>${faNum(r.left)}</td>`;
-   tr.children[1].textContent=r.size;
+   tr.innerHTML=`<td><span class="press-badge">${faNum(r.press)}</span></td><td class="size-cell">${sizeDisplay(r.size)}</td><td>${faNum(r.right)}</td><td>${faNum(r.left)}</td>`;
+   tr.querySelector(".size-name").textContent=r.size;
   }else{
    tr.innerHTML=`<td><input data-k="press" data-p="${r.press}" type="number" value="${r.press}"></td><td><input data-k="size" data-p="${r.press}" value=""></td><td><input data-k="right" data-p="${r.press}" type="number" value="${r.right}"></td><td><input data-k="left" data-p="${r.press}" type="number" value="${r.left}"></td><td><button class="btn danger small" data-delete="${r.press}">حذف</button></td>`;
    tr.querySelector('[data-k="size"]').value=r.size;
